@@ -1,7 +1,13 @@
-plugins {
-    id 'fabric-loom' version "${loom_version}"
-    id 'maven-publish'
+buildscript {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+    }
+    dependencies {
+        classpath "net.fabricmc:fabric-loom:${loom_version}"
+    }
 }
+
+apply plugin: 'fabric-loom'
 
 version = project.version
 group = 'com.example.telly'
