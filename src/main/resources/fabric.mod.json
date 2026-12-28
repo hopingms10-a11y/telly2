@@ -1,0 +1,18 @@
+{
+    "schemaVersion": 1,
+    "id": "telly",
+    "version": "${version}",
+    "name": "Telly Bridge",
+    "description": "Automatic telly bridge mod for Minecraft 1.21.11",
+    "authors": [],
+    "license": "MIT",
+    "environment": "client",
+    "entrypoints": {
+        "client": ["com.example.telly.TellyMod"]
+    },
+    "depends": {
+        "fabricloader": ">=0.16.0",
+        "fabric-api": "*",
+        "minecraft": "~1.21.11"
+    }
+}
