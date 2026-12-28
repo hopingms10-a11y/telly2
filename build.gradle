@@ -1,16 +1,14 @@
-buildscript {
-    repositories {
-        maven { url = 'https://maven.fabricmc.net/' }
-    }
-    dependencies {
-        classpath "net.fabricmc:fabric-loom:${loom_version}"
-    }
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'maven-publish'
 }
-
-apply plugin: 'fabric-loom'
 
 version = project.version
 group = 'com.example.telly'
+
+base {
+    archivesName = project.mod_id
+}
 
 repositories {
     maven { url = 'https://maven.fabricmc.net/' }
@@ -38,4 +36,10 @@ tasks.withType(JavaCompile).configureEach {
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
 }
